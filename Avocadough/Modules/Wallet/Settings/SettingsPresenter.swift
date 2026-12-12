@@ -65,12 +65,14 @@ private struct SettingsView: View {
             }
 
             // MARK: - Identity Section
-            Section {
-                NavigationLink(value: SettingsState.NavigationLink.identity) {
-                    IdentityRow()
+            if Build.Constants.ATProto.isEnabled {
+                Section {
+                    NavigationLink(value: SettingsState.NavigationLink.identity) {
+                        IdentityRow()
+                    }
+                } header: {
+                    Text("Identity")
                 }
-            } header: {
-                Text("Identity")
             }
 
             // MARK: - General Section

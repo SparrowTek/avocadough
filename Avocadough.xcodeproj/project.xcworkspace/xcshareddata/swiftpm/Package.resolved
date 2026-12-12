@@ -1,6 +1,15 @@
 {
-  "originHash" : "beb6437465fdfff96b75dd61341ba6f3c345e5f8db2dfea08791275171f47556",
+  "originHash" : "85ed5fda0eb59034d480bf03c4c896464f6f6fcab9f31991a21bc365a1dcb82a",
   "pins" : [
+    {
+      "identity" : "avocadoughkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://tangled.org/sparrowtek.com/avocadoughkit",
+      "state" : {
+        "branch" : "main",
+        "revision" : "99953a1f682e43f994d55bdcdc3d184a43c2ec4a"
+      }
+    },
     {
       "identity" : "cbor",
       "kind" : "remoteSourceControl",
@@ -11,12 +20,21 @@
       }
     },
     {
+      "identity" : "coreatprotocol",
+      "kind" : "remoteSourceControl",
+      "location" : "https://tangled.org/@sparrowtek.com/CoreATProtocol",
+      "state" : {
+        "branch" : "main",
+        "revision" : "78557adc156cff35234ec489b992a1725c582952"
+      }
+    },
+    {
       "identity" : "corenostr",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/SparrowTek/CoreNostr.git",
       "state" : {
-        "revision" : "d842c83c49e421022f29fe158088a4e4b780c235",
-        "version" : "3.0.2"
+        "branch" : "main",
+        "revision" : "fd01d2fe3aa59667991ea4288a71af0e3fe509a9"
       }
     },
     {
@@ -24,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/vapor/jwt-kit.git",
       "state" : {
-        "revision" : "2033b3e661238dda3d30e36a2d40987499d987de",
-        "version" : "5.2.0"
+        "revision" : "9b909ef1c3fc80259f5e41a8eea8e740ada64218",
+        "version" : "5.9.1"
       }
     },
     {
@@ -43,7 +61,7 @@
       "location" : "https://github.com/SparrowTek/NetworkingKit.git",
       "state" : {
         "branch" : "main",
-        "revision" : "8df3678a8e21522daebd71346156e1a7fae19d58"
+        "revision" : "2d0f03464ee896b977eba364e9a2f9b07ee5bd03"
       }
     },
     {
@@ -51,17 +69,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/SparrowTek/NostrKit",
       "state" : {
-        "revision" : "41aa938a3dcf3d07be2ff24dfa95ffb52de0c4a1",
-        "version" : "5.0.0"
-      }
-    },
-    {
-      "identity" : "oauthenticator",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ChimeHQ/OAuthenticator.git",
-      "state" : {
         "branch" : "main",
-        "revision" : "b455b1259da75f056d1e24f8926227eaa13e1c7a"
+        "revision" : "51dcacc857e6198bcf500a14c3a857c17ad2a512"
       }
     },
     {
@@ -69,8 +78,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-asn1.git",
       "state" : {
-        "revision" : "d9a5b37470adc940d22c3bcd5ca6953a516b727f",
-        "version" : "1.7.2"
+        "revision" : "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+        "version" : "1.7.6"
       }
     },
     {
@@ -78,8 +87,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-certificates.git",
       "state" : {
-        "revision" : "bde8ca32a096825dfce37467137c903418c1893d",
-        "version" : "1.19.1"
+        "revision" : "64101f4859486cba9480e325a1faeac9343a1300",
+        "version" : "1.22.0"
       }
     },
     {
@@ -87,8 +96,17 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-crypto.git",
       "state" : {
-        "revision" : "95ba0316a9b733e92bb6b071255ff46263bbe7dc",
-        "version" : "3.15.1"
+        "revision" : "da9d28d69ebe3894b18376c8f2395c2f37b8448f",
+        "version" : "4.5.2"
+      }
+    },
+    {
+      "identity" : "swift-extras-base64",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swift-extras/swift-extras-base64",
+      "state" : {
+        "revision" : "c803790ffc55c4b4f297f52ee6fbd5b0b3d046ef",
+        "version" : "1.2.0"
       }
     },
     {
@@ -96,8 +114,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-log.git",
       "state" : {
-        "revision" : "92448c359f00ebe36ae97d3bd9086f13c7692b5a",
-        "version" : "1.13.2"
+        "revision" : "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
+        "version" : "1.18.0"
       }
     },
     {
@@ -105,8 +123,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/21-DOT-DEV/swift-secp256k1",
       "state" : {
-        "revision" : "e70a10e036a55fffea31568f0af92d69b6d449cd",
-        "version" : "0.23.2"
+        "revision" : "ba04e9db3567bf345af7334b8e9be5727a73cc42",
+        "version" : "0.25.1"
       }
     },
     {

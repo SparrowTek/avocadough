@@ -65,7 +65,7 @@ fileprivate struct SendView: View {
         
         VStack {
             HStack {
-                TextField("invoice, lightning address, LNURL, or @handle", text: $lightningInput)
+                TextField(inputPrompt, text: $lightningInput)
                     .textFieldStyle(.roundedBorder)
                     .autocorrectionDisabled()
                 
@@ -91,6 +91,14 @@ fileprivate struct SendView: View {
             }
         }
         .task($requestCameraAccessTrigger) { await requestCameraAccess() }
+    }
+    
+    /// What the field accepts. A handle is offered only while the AT Protocol features
+    /// are switched on.
+    private var inputPrompt: LocalizedStringKey {
+        Build.Constants.ATProto.isEnabled
+            ? "invoice, lightning address, LNURL, or @handle"
+            : "invoice, lightning address, or LNURL"
     }
     
     private func continueWithInput() {

@@ -34,6 +34,7 @@ enum WalletMethod: String, Codable {
         case .makeInvoice: self = .makeInvoice
         case .lookupInvoice: self = .lookupInvoice
         case .listTransactions: self = .listTransactions
+        case .getBudget: self = .getBudget
         }
     }
 }

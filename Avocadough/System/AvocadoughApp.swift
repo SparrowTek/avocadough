@@ -24,7 +24,10 @@ struct AvocadoughApp: App {
                 .environment(\.nwc, nwc)
                 .environment(\.reachability, reachability)
                 .environment(\.diagnostics, DiagnosticsLog.shared)
-                .task { await authManager.restoreSession() }
+                .task {
+                    guard Build.Constants.ATProto.isEnabled else { return }
+                    await authManager.restoreSession()
+                }
         }
     }
 }

@@ -42,7 +42,10 @@ class SendState {
 
         var message: LocalizedStringKey {
             switch self {
-            case .nothingPayable: "Enter an invoice, Lightning address, LNURL, or @handle."
+            case .nothingPayable:
+                Build.Constants.ATProto.isEnabled
+                    ? "Enter an invoice, Lightning address, LNURL, or @handle."
+                    : "Enter an invoice, Lightning address, or LNURL."
             case .unreadableInvoice: "That Lightning invoice couldn't be read. Ask for a new one and try again."
             case .expiredInvoice: "That Lightning invoice has expired. Ask for a new one and try again."
             case .amountlessInvoice: "Invoices without an amount aren't supported yet."
@@ -150,7 +153,7 @@ class SendState {
             }
             return .success(.sendInvoice(decoded))
         case .recipient(let recipient):
-            if case .atIdentifier(let identifier) = PaymentTarget.classify(recipient) {
+            if Build.Constants.ATProto.isEnabled, case .atIdentifier(let identifier) = PaymentTarget.classify(recipient) {
                 diagnostics.record(.send, "Treating the input as an AT Protocol identity to resolve", detail: identifier)
                 return .success(.resolveIdentity(identifier))
             }

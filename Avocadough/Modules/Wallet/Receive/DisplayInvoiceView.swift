@@ -19,7 +19,7 @@ struct DisplayInvoiceView: View {
     @Environment(ReceiveState.self) private var state
     @Environment(\.nwc) private var nwc
     @State private var requestInProgress = false
-    @State private var bolt11: Bolt11Invoice?
+    @State private var bolt11: LightningDevKit.Bolt11Invoice?
     @State private var pulsePhase: CGFloat = 0
     @Query private var transactions: [Transaction]
 

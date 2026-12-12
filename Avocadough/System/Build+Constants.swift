@@ -24,6 +24,15 @@ extension Build {
         /// AT Protocol sign-in. The client metadata is hosted on avocadough.xyz and has to
         /// agree with these values; `ATProtoConfigurationTests` compares the two.
         struct ATProto {
+            /// Whether the AT Protocol identity features can be reached at all: paying an
+            /// `@handle`, and signing in to publish a payment address.
+            ///
+            /// Off for the next release. The code, its tests and its packages stay; only
+            /// the ways in are closed: the Identity section in Settings, the handle route
+            /// of the send flow with the wording that offers it, and the session restore
+            /// at launch.
+            static let isEnabled = false
+
             static let clientMetadataURL = "https://avocadough.xyz/oauth/client-metadata.json"
             static let redirectURI = "https://avocadough.xyz/oauth/callback"
 

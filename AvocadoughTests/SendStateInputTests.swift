@@ -58,6 +58,18 @@ struct SendStateInputTests {
         #expect(state.errorMessage != nil)
     }
 
+    @Test("The rejection of empty input offers a handle only while handles can be paid")
+    func emptyInputNamesWhatIsAccepted() {
+        let state = makeState()
+        state.continueWithInput("   ")
+
+        #expect(state.errorMessage == (
+            Build.Constants.ATProto.isEnabled
+                ? "Enter an invoice, Lightning address, LNURL, or @handle."
+                : "Enter an invoice, Lightning address, or LNURL."
+        ))
+    }
+
     @Test("A Lightning address goes to the invoice lookup flow")
     func lightningAddress() {
         let state = makeState()
@@ -119,8 +131,13 @@ struct SendStateInputTests {
 
     // MARK: - AT Protocol identities
 
+    // The handle route exists only while `Build.Constants.ATProto.isEnabled` is on, and
+    // the tests that need it run only then. `atIdentifierIsNotResolvedWhileSwitchedOff`
+    // pins where the same input goes while it is off.
+
     @Test(
         "AT Protocol identifiers go to the identity lookup",
+        .enabled(if: Build.Constants.ATProto.isEnabled),
         arguments: [
             ("@alice.bsky.social", "alice.bsky.social"),
             ("alice.bsky.social", "alice.bsky.social"),
@@ -137,7 +154,27 @@ struct SendStateInputTests {
         #expect(state.errorMessage == nil)
     }
 
-    @Test("A scanned handle replaces the scanner with the identity lookup")
+    @Test(
+        "With the AT Protocol features off, an identifier goes to the Lightning address flow as typed",
+        .enabled(if: !Build.Constants.ATProto.isEnabled),
+        arguments: [
+            ("@alice.bsky.social", "@alice.bsky.social"),
+            ("alice.bsky.social", "alice.bsky.social"),
+            ("  @alice.bsky.social\n", "@alice.bsky.social"),
+            ("lightning:@alice.bsky.social", "@alice.bsky.social"),
+            ("did:plc:ewvi7nxzyoun6zhxrhs64oiz", "did:plc:ewvi7nxzyoun6zhxrhs64oiz"),
+        ]
+    )
+    func atIdentifierIsNotResolvedWhileSwitchedOff(input: String, recipient: String) {
+        let state = makeState()
+        state.continueWithInput(input)
+
+        #expect(state.path == [.getLightningAddressDetails(recipient)])
+        #expect(state.errorMessage == nil)
+        #expect(!state.diagnostics.events.map(\.summary).contains("Treating the input as an AT Protocol identity to resolve"))
+    }
+
+    @Test("A scanned handle replaces the scanner with the identity lookup", .enabled(if: Build.Constants.ATProto.isEnabled))
     func scannedHandleReplacesScanner() {
         let state = makeState()
         state.path = [.scanQR]
@@ -147,7 +184,7 @@ struct SendStateInputTests {
         #expect(state.diagnostics.events.last?.summary == "Replaced the top screen with the identity lookup screen")
     }
 
-    @Test("A resolved identity swaps the lookup for the Lightning address flow")
+    @Test("A resolved identity swaps the lookup for the Lightning address flow", .enabled(if: Build.Constants.ATProto.isEnabled))
     func identityResolvedSwapsLookup() {
         let state = makeState()
         state.continueWithInput("@alice.bsky.social")
@@ -172,7 +209,7 @@ struct SendStateInputTests {
         #expect(state.resolvedIdentity == nil)
     }
 
-    @Test("New input clears the identity from an earlier lookup")
+    @Test("New input clears the identity from an earlier lookup", .enabled(if: Build.Constants.ATProto.isEnabled))
     func newInputClearsResolvedIdentity() {
         let state = makeState()
         state.continueWithInput("@alice.bsky.social")

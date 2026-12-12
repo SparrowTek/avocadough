@@ -218,6 +218,9 @@
     "Enter an invoice, Lightning address, LNURL, or @handle." : {
 
     },
+    "Enter an invoice, Lightning address, or LNURL." : {
+
+    },
     "Error" : {
 
     },
@@ -597,6 +600,9 @@
 
     },
     "invoice, lightning address, LNURL, or @handle" : {
+
+    },
+    "invoice, lightning address, or LNURL" : {
 
     },
     "light" : {
