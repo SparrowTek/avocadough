@@ -120,11 +120,9 @@ struct SendReviewView: View {
             diagnostics.record(.send, "Payment succeeded; showing the success screen")
             state.showPaymentSuccess(amount: amount, recipient: recipient)
         } catch {
-            if case .nostrKit(let inner) = error,
-               let relayError = inner as? RelayError,
-               case .timeout = relayError {
-                diagnostics.record(.send, "The relay didn't answer in time; asking the wallet what happened")
-                await resolveTimedOutPayment()
+            if error.leavesPaymentOutcomeUnknown {
+                diagnostics.record(.send, "The wallet didn't answer; asking it what happened", detail: String(describing: error))
+                await resolveUnansweredPayment()
             } else {
                 diagnostics.record(.send, "Payment failed; showing the error alert", detail: String(describing: error))
                 errorMessage = "Payment failed. Please check your wallet and try again."
@@ -132,11 +130,11 @@ struct SendReviewView: View {
         }
     }
 
-    /// The request went out but no response arrived in time, so the outcome is unknown.
+    /// The request went out but no response arrived, so the outcome is unknown.
     /// Ask the wallet before deciding: only a payment it reports as failed is shown as
     /// one. Anything else (settled, still pending, or a wallet that can't look payments
     /// up) keeps the optimistic path, and transaction sync shows the final state.
-    private func resolveTimedOutPayment() async {
+    private func resolveUnansweredPayment() async {
         guard let paymentHash = DecodedInvoice(invoicePR)?.paymentHash,
               let payment = try? await nwc.lookupInvoice(paymentHash: paymentHash),
               payment.state == .failed else {

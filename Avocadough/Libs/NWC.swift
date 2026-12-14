@@ -41,6 +41,28 @@ extension NWCError {
             false
         }
     }
+
+    /// Whether a payment that ended in this failure may have been made all the same.
+    ///
+    /// That is the case when the wallet was asked and said nothing: it didn't answer in
+    /// time, or the connection was lost while its answer was awaited. Such a payment
+    /// has to be looked up before it is called failed. Telling the user it failed
+    /// invites them to pay a second time.
+    ///
+    /// A request that no relay took never reached the wallet, and a wallet that answers
+    /// with an error has said what happened: neither leaves anything unknown.
+    var leavesPaymentOutcomeUnknown: Bool {
+        guard case .nostrKit(let underlying) = self else { return false }
+
+        if let failure = underlying as? WalletConnectManager.RequestFailure {
+            return failure.isOutcomeUnknown
+        }
+        // How NostrKit 6 reported a wallet that didn't answer in time.
+        if case .timeout? = underlying as? RelayError {
+            return true
+        }
+        return false
+    }
 }
 
 /// Custom response type to maintain API compatibility with existing code.

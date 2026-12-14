@@ -1,5 +1,5 @@
 {
-  "originHash" : "85ed5fda0eb59034d480bf03c4c896464f6f6fcab9f31991a21bc365a1dcb82a",
+  "originHash" : "351ee5fcca026e1f1e85b7c33d2cea2d8ddc0f21c84dc98bc8c7dc8ac30392f4",
   "pins" : [
     {
       "identity" : "avocadoughkit",
@@ -34,7 +34,7 @@
       "location" : "https://github.com/SparrowTek/CoreNostr.git",
       "state" : {
         "branch" : "main",
-        "revision" : "fd01d2fe3aa59667991ea4288a71af0e3fe509a9"
+        "revision" : "47a9e99689727cc44d4432db280d608aa2b136ff"
       }
     },
     {
@@ -70,7 +70,7 @@
       "location" : "https://github.com/SparrowTek/NostrKit",
       "state" : {
         "branch" : "main",
-        "revision" : "51dcacc857e6198bcf500a14c3a857c17ad2a512"
+        "revision" : "94bbc7e2f590fe2b660bec13ddd45766e73c2db6"
       }
     },
     {
